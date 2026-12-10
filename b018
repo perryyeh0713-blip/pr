@@ -1,0 +1,14 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    while (cin >> n) {
+        unsigned int val = static_cast<unsigned int>(n) & 0xFFu;
+        for (int i = 7; i >= 0; --i) {
+            cout << ((val >> i) & 1u);
+        }
+        cout << "\n";
+    }
+    return 0;
+}
