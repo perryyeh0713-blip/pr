@@ -1,0 +1,25 @@
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+using namespace std;
+
+int main() {
+    long long a, b;
+    while (cin >> a >> b) {
+        long long low = min(a, b);
+        long long high = max(a, b);
+
+        long long k_min = static_cast<long long>(ceil(sqrt(static_cast<long double>(low))));
+        while (k_min > 1 && (k_min - 1) * (k_min - 1) >= low) --k_min;
+        while (k_min * k_min < low) ++k_min;
+
+        long long m_max = static_cast<long long>(floor(sqrt(static_cast<long double>(high))));
+        while ((m_max + 1) * (m_max + 1) <= high) ++m_max;
+        while (m_max > 0 && m_max * m_max > high) --m_max;
+
+        long long ans = m_max - k_min + 1;
+        if (ans < 0) ans = 0;
+        cout << ans << "\n";
+    }
+    return 0;
+}
