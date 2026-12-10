@@ -1,0 +1,21 @@
+#include <algorithm>
+#include <iomanip>
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << fixed << setprecision(1);
+    double s[7];
+    while (cin >> s[0] >> s[1] >> s[2] >> s[3] >> s[4] >> s[5] >> s[6]) {
+        double sum = 0.0;
+        double mx = s[0];
+        double mn = s[0];
+        for (int i = 0; i < 7; ++i) {
+            sum += s[i];
+            if (s[i] > mx) mx = s[i];
+            if (s[i] < mn) mn = s[i];
+        }
+        cout << (sum - mx - mn) << "\n";
+    }
+    return 0;
+}
