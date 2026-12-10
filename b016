@@ -1,0 +1,29 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+char rot13_char(char ch) {
+    if (ch >= 'A' && ch <= 'Z') {
+        return static_cast<char>('A' + (ch - 'A' + 13) % 26);
+    }
+    if (ch >= 'a' && ch <= 'z') {
+        return static_cast<char>('a' + (ch - 'a' + 13) % 26);
+    }
+    return ch;
+}
+
+int main() {
+    string line;
+    while (getline(cin, line)) {
+        if (!line.empty() && line.back() == '\r') {
+            line.pop_back();
+        }
+        if (line.empty()) continue;
+
+        for (char &ch : line) {
+            ch = rot13_char(ch);
+        }
+        cout << line << "\n";
+    }
+    return 0;
+}
