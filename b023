@@ -1,0 +1,19 @@
+#include <cmath>
+#include <iostream>
+using namespace std;
+
+int main() {
+    double rate;
+    int periods;
+    double deposit;
+
+    while (cin >> rate >> periods >> deposit) {
+        double r = rate / 100.0;
+        double balance = 0.0;
+        for (int i = 0; i < periods; ++i) {
+            balance = (balance + deposit) * (1.0 + r);
+        }
+        cout << static_cast<long long>(floor(balance)) << "\n";
+    }
+    return 0;
+}
