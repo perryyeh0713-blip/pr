@@ -1,0 +1,25 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int q;
+    if (cin >> q) {
+        long long x = 1;
+        string op;
+        for (int i = 0; i < q; ++i) {
+            cin >> op;
+            if (op == "LS") {
+                x *= 10;
+            } else if (op == "RS") {
+                x /= 10;
+            } else if (op == "Rp") {
+                long long d;
+                cin >> d;
+                x = (x / 10) * 10 + d;
+            }
+        }
+        cout << x << "\n";
+    }
+    return 0;
+}
