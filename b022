@@ -7,12 +7,6 @@ const string DIGITS[10] = {
 };
 const string UNITS[4] = {"", "拾", "佰", "仟"};
 
-bool ends_with_zero(const string &s) {
-    const string z = "零";
-    if (s.size() < z.size()) return false;
-    return s.compare(s.size() - z.size(), z.size(), z) == 0;
-}
-
 string convert_section(int num) {
     string res;
     bool zero_flag = false;
@@ -40,21 +34,9 @@ string int_to_chinese(long long n) {
     int rem = static_cast<int>(n % 10000LL);
 
     string res;
-    if (yi > 0) {
-        res += convert_section(yi) + "億";
-    }
-    if (wan > 0) {
-        if (!res.empty() && wan < 1000 && !ends_with_zero(res)) {
-            res += "零";
-        }
-        res += convert_section(wan) + "萬";
-    }
-    if (rem > 0) {
-        if (!res.empty() && !ends_with_zero(res) && ((yi > 0 && wan == 0) || rem < 100)) {
-            res += "零";
-        }
-        res += convert_section(rem);
-    }
+    if (yi > 0) res += convert_section(yi) + "億";
+    if (wan > 0) res += convert_section(wan) + "萬";
+    if (rem > 0) res += convert_section(rem);
     return res;
 }
 
@@ -65,3 +47,4 @@ int main() {
     }
     return 0;
 }
+
