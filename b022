@@ -1,0 +1,59 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+const string DIGITS[10] = {
+    "零", "壹", "貳", "參", "肆", "伍", "陸", "柒", "捌", "玖"
+};
+const string UNITS[4] = {"", "拾", "佰", "仟"};
+
+string convert_section(int num) {
+    string res;
+    bool zero_flag = false;
+    int divs[4] = {1000, 100, 10, 1};
+    for (int i = 0; i < 4; ++i) {
+        int d = (num / divs[i]) % 10;
+        if (d == 0) {
+            if (!res.empty()) zero_flag = true;
+        } else {
+            if (zero_flag) {
+                res += "零";
+                zero_flag = false;
+            }
+            res += DIGITS[d] + UNITS[3 - i];
+        }
+    }
+    return res;
+}
+
+string int_to_chinese(long long n) {
+    if (n == 0) return "零";
+
+    int yi = static_cast<int>(n / 100000000LL);
+    int wan = static_cast<int>((n / 10000LL) % 10000LL);
+    int rem = static_cast<int>(n % 10000LL);
+
+    string res;
+    if (yi > 0) {
+        res += convert_section(yi) + "億";
+    }
+    if (wan > 0) {
+        if (!res.empty() && wan < 1000) res += "零";
+        res += convert_section(wan) + "萬";
+    }
+    if (rem > 0) {
+        if (!res.empty() && ((yi > 0 && wan == 0) || rem < 100)) {
+            res += "零";
+        }
+        res += convert_section(rem);
+    }
+    return res;
+}
+
+int main() {
+    long long n;
+    while (cin >> n) {
+        cout << int_to_chinese(n) << "\n";
+    }
+    return 0;
+}
